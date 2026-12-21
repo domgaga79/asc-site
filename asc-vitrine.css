@@ -1,0 +1,313 @@
+.property-content h3 {
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.2;
+  margin: 8px 0;
+}
+
+.property-content p {
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.property-content .property-price {
+  font-size: 1.12rem;
+}
+
+/* Identidade da marca alinhada ao sistema ASC. */
+.topbar {
+  height: auto;
+  min-height: 160px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  align-items: center;
+}
+.topbar .asc-site-brand { align-self: center; margin-block: 10px; }
+.asc-site-brand { display: inline-flex; align-items: center; text-decoration: none; }
+.asc-brand-lockup {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 10px 6px;
+  border: 2px solid #e9a927;
+  border-radius: 12px;
+  background: #fff;
+  color: #0b2450;
+  box-shadow: 0 3px 10px rgb(7 23 46 / 12%);
+  text-align: center;
+}
+.asc-brand-lockup > img {
+  display: block;
+  width: 105px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.asc-brand-caption {
+  display: block;
+  color: #0b2450;
+  font: 750 9px/1.15 Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: .015em;
+}
+.asc-brand-caption > span,
+.asc-brand-caption > strong { display: block; }
+.asc-brand-caption > span { color: #a87412; text-shadow: 0 1px 0 rgb(255 255 255 / 92%); }
+.asc-brand-caption > strong { font-weight: 750; }
+.asc-brand-caption > small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: #c77b0b;
+  font-size: 9px;
+  line-height: 1.1;
+  letter-spacing: .03em;
+}
+.asc-brand-caption > small::before,
+.asc-brand-caption > small::after {
+  width: 22px;
+  height: 1px;
+  background: #d99523;
+  content: "";
+}
+.topbar .asc-site-brand .asc-brand-lockup { padding: 9px 13px 8px; }
+.topbar .asc-site-brand .asc-brand-lockup > img { width: 126px; }
+.topbar .asc-brand-caption { font-size: 10px; }
+.topbar .asc-brand-caption > small { font-size: 9px; }
+.hero-logo .asc-brand-lockup,
+.about-mark .asc-brand-lockup { margin: 0 auto; padding: 11px 16px 10px; }
+.hero-logo .asc-brand-lockup { transform-origin: center; transition: transform .18s ease; }
+.hero-logo .asc-brand-lockup:hover { transform: scale(1.04); }
+.hero-logo .asc-brand-lockup > img,
+.hero-logo .asc-brand-lockup > img:hover { transform: none !important; }
+.about-mark .asc-brand-lockup { transform-origin: center; transition: transform .18s ease; }
+.about-mark .asc-brand-lockup:hover { transform: scale(1.04); }
+.about-mark .asc-brand-lockup > img,
+.about-mark .asc-brand-lockup > img:hover { transform: none !important; }
+.hero-logo .asc-brand-lockup > img,
+.about-mark .asc-brand-lockup > img { width: 156px; }
+.hero-logo .asc-brand-caption,
+.about-mark .asc-brand-caption { font-size: 11px; }
+.hero-logo .asc-brand-caption > small,
+.about-mark .asc-brand-caption > small { font-size: 10px; }
+footer {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(200px, 1fr) minmax(220px, 1fr);
+  align-items: center;
+  gap: 28px;
+  min-height: 210px;
+  border-top: 3px solid #bd9552;
+  background: #10263a;
+  color: #e8eef3;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  padding: 30px clamp(24px, 6vw, 90px);
+}
+footer,
+footer p,
+footer a,
+footer .asc-brand-caption,
+footer .asc-brand-caption * {
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif !important;
+}
+footer .footer-brand { display: grid; width: 100%; place-items: center; }
+footer .asc-brand-lockup {
+  min-width: 250px;
+  padding: 13px 18px 12px;
+  border-radius: 14px;
+  box-shadow: 0 7px 20px rgb(0 0 0 / 30%);
+}
+footer .footer-brand .asc-brand-lockup { align-items: center; margin-inline: auto; text-align: center; }
+footer .footer-brand .asc-brand-lockup > img {
+  display: block;
+  width: 148px;
+  max-width: 100%;
+  margin-inline: auto;
+  align-self: center;
+  object-position: center;
+}
+footer .asc-brand-caption {
+  width: 100%;
+  color: #10263a;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: .025em;
+  text-shadow: 0 1px 0 #fff, 0 0 3px rgb(255 255 255 / 75%);
+  text-align: center;
+}
+footer .asc-brand-caption > small { width: 100%; font-size: 10px; }
+footer p { margin: 0; color: #e3eaf0; font-size: 14px; line-height: 1.7; text-shadow: 0 1px 2px rgb(0 0 0 / 35%); }
+footer p:last-child { text-align: right; }
+footer a { color: #f0cf83; }
+footer a:hover { color: #fff; }
+@media (max-width: 620px) {
+  .topbar { min-height: 142px; padding-top: 10px; padding-bottom: 10px; }
+  .topbar .asc-site-brand .asc-brand-lockup { padding: 5px 7px 4px; }
+  .topbar .asc-site-brand .asc-brand-lockup > img { width: 106px; }
+  .topbar .asc-brand-caption { font-size: 9px; }
+  .topbar .asc-brand-caption > small { font-size: 8px; }
+  .hero-logo .asc-brand-lockup > img,
+  .about-mark .asc-brand-lockup > img { width: 138px; }
+  .hero-logo .asc-brand-caption,
+  .about-mark .asc-brand-caption { font-size: 10px; }
+  footer { grid-template-columns: 1fr; justify-items: center; gap: 16px; min-height: 0; padding: 26px 18px; }
+  footer .footer-brand { justify-content: center; }
+  footer .asc-brand-lockup { min-width: 230px; }
+  footer .asc-brand-lockup > img { width: 138px; }
+  footer p, footer p:last-child { text-align: center; }
+}
+
+#regulariza .service-grid {
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: #ddd6c9;
+}
+
+#regulariza .service-grid > article {
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(18px, 2vw, 30px);
+  border: 0;
+  background: #fff;
+}
+
+#regulariza .service-grid > article:hover {
+  background: #f3ead8;
+}
+
+#regulariza .service-grid h3 {
+  margin-top: 0;
+}
+
+@media (min-width: 620px) {
+  #regulariza .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  #regulariza .service-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+#regulariza .regulariza-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 14px;
+  border: 1px solid #dcc38d;
+  border-radius: 12px;
+  background: #faf3e4;
+  color: #142a46;
+}
+
+#regulariza .regulariza-icon svg {
+  width: 25px;
+  height: 25px;
+}
+/* Cabeçalho azul-marinho alinhado à identidade ASC. */
+header.topbar {
+  background: #10263a !important;
+  color: #f7f9fb;
+  border-bottom: 2px solid #d9a52e;
+  box-shadow: 0 6px 18px rgb(7 23 46 / 16%);
+}
+
+header.topbar nav {
+  background-color: #10263a;
+}
+
+header.topbar nav a {
+  color: #f7f9fb !important;
+}
+
+header.topbar nav a:not(.nav-cta):hover,
+header.topbar nav a:not(.nav-cta):focus-visible {
+  color: #f0c66b !important;
+}
+
+header.topbar nav .nav-cta {
+  color: #10263a !important;
+  background: #e9a927 !important;
+  border: 1px solid #e9a927;
+}
+
+header.topbar nav .nav-cta:hover,
+header.topbar nav .nav-cta:focus-visible {
+  color: #10263a !important;
+  background: #f4c55e !important;
+  border-color: #f4c55e;
+}
+
+header.topbar .menu-button {
+  color: #fff !important;
+  background: #163853;
+  border: 1px solid #d9a52e;
+}
+
+header.topbar .menu-button:hover,
+header.topbar .menu-button:focus-visible {
+  background: #1b4665;
+}
+
+header.topbar a:focus-visible,
+header.topbar button:focus-visible {
+  outline: 3px solid #f0c66b;
+  outline-offset: 3px;
+}
+/* ASC: topo compacto v2 — altura e marca reduzidas proporcionalmente. */
+header.topbar {
+  min-height: 110px !important;
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+}
+
+header.topbar .asc-site-brand {
+  margin-block: 0 !important;
+}
+
+header.topbar .asc-brand-lockup {
+  padding: 6px 9px 5px !important;
+}
+
+header.topbar .asc-brand-lockup > img {
+  width: 92px !important;
+}
+
+header.topbar .asc-brand-caption {
+  font-size: 8.5px !important;
+}
+
+header.topbar .asc-brand-caption > small {
+  margin-top: 3px !important;
+  font-size: 8px !important;
+}
+
+@media (max-width: 620px) {
+  header.topbar {
+    min-height: 94px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+
+  header.topbar .asc-brand-lockup {
+    padding: 5px 7px 4px !important;
+  }
+
+  header.topbar .asc-brand-lockup > img {
+    width: 76px !important;
+  }
+
+  header.topbar .asc-brand-caption {
+    font-size: 8px !important;
+  }
+
+  header.topbar .asc-brand-caption > small {
+    font-size: 7.5px !important;
+  }
+}

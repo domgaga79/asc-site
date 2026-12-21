@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ASC - Legalização & Soluções Imobiliárias: venda e locação de imóveis, regularização imobiliária individual e atendimento a processos de REURB.">
+  <meta property="og:title" content="ASC - Legalização &amp; Soluções Imobiliárias">
+  <meta property="og:description" content="Venda e locação de imóveis, regularização imobiliária individual e atendimento a processos de REURB.">
+  <title>ASC - Legalização &amp; Soluções Imobiliárias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles-v7.css">
+  <link rel="stylesheet" href="asc-vitrine.css?v=12">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand asc-site-brand" href="#inicio" aria-label="ASC - Legalização &amp; Soluções Imobiliárias — início">
+      <span class="asc-brand-lockup"><img src="assets/asc-marca.svg" alt="Marca ASC"><span class="asc-brand-caption"><span>LEGALIZAÇÃO &amp;</span><strong>SOLUÇÕES IMOBILIÁRIAS</strong><small>CRECI 38.258</small></span></span>
+    </a>
+    <button class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Navegação principal">
+      <a href="#imoveis">Imóveis</a><a href="#servicos">Serviços</a><a href="#regulariza">Regulariza</a><a href="#processo">Como funciona</a><a href="#sobre">Sobre</a><a class="nav-cta" href="#contato">Fale conosco</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">LEGALIZAÇÃO &amp; SOLUÇÕES IMOBILIÁRIAS • CRECI 38.258</span>
+        <h1>Venda, locação e<br><em>regularização de imóveis.</em></h1>
+        <p>Consulte imóveis, anuncie ou alugue seu imóvel. Para regularização, conte se é um imóvel individual ou um núcleo urbano que precisa de análise para REURB.</p>
+        <div class="actions"><a class="button primary" href="#contato">Solicitar atendimento</a><a class="button secondary" href="#servicos">Conhecer serviços</a></div>
+        <div class="trust"><span>Atendimento digital e presencial</span><span>Nordeste - Capital e interior</span></div>
+      </div>
+      <div class="hero-card" aria-label="Principais serviços"><div class="hero-logo"><span class="asc-brand-lockup"><img src="assets/asc-marca.svg" alt="Marca ASC"><span class="asc-brand-caption"><span>LEGALIZAÇÃO &amp;</span><strong>SOLUÇÕES IMOBILIÁRIAS</strong><small>CRECI 38.258</small></span></span></div>
+        <div class="gold-line"></div>
+        <p class="card-kicker">DO DOCUMENTO À CHAVE</p>
+        <h2>Atendimento imobiliário e fundiário</h2>
+        <ul><li><b>01</b><span>Regularização imobiliária</span></li><li><b>02</b><span>REURB para núcleos urbanos</span></li><li><b>03</b><span>Venda e locação</span></li></ul>
+      </div>
+    </section>
+
+    <section class="properties" id="imoveis" aria-labelledby="properties-title">
+      <div class="section-heading"><span class="eyebrow">ENCONTRE SEU PRÓXIMO ENDEREÇO</span><h2 id="properties-title">Imóveis à venda e para locação</h2><p>Veja os imóveis publicados pela equipe da ASC. Use a busca ou filtre por finalidade. Os anúncios identificados como demonstração têm fotos e valores fictícios.</p></div>
+      <div class="property-filters"><label>Finalidade<select id="filter-purpose"><option value="">Todas</option><option>Venda</option><option>Locação</option></select></label><label>Localização<select id="filter-zone"><option value="">Urbano e rural</option><option>Urbano</option><option>Rural</option></select></label><label class="property-search">Buscar imóvel<input id="filter-search" type="search" placeholder="Cidade, bairro ou código"></label></div>
+      <p id="property-count" role="status"></p><div id="property-grid" class="property-grid"></div>
+      <div id="property-empty" class="property-empty"><h3>Vamos encontrar o imóvel ideal para você.</h3><p>Os anúncios estão sendo preparados. Converse com a ASC para consultar as opções disponíveis.</p><a class="button primary" href="https://wa.me/5571993010101?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20os%20im%C3%B3veis%20dispon%C3%ADveis." target="_blank" rel="noopener">Consultar imóveis pelo WhatsApp ↗</a></div>
+      <noscript><p>Ative o JavaScript para consultar o catálogo ou fale com a ASC pelo telefone (71) 99301-0101.</p></noscript>
+    </section>
+    <dialog id="property-dialog" aria-labelledby="detail-title"><button id="close-property" type="button" aria-label="Fechar detalhes">Fechar ×</button><div class="property-gallery"><img id="detail-photo" alt=""><div class="gallery-controls"><button type="button" id="previous-photo" aria-label="Foto anterior">←</button><span id="photo-counter" aria-live="polite"></span><button type="button" id="next-photo" aria-label="Próxima foto">→</button></div></div><div class="detail-body"><p id="detail-code"></p><h2 id="detail-title"></h2><p id="detail-location"></p><p id="detail-price"></p><dl id="detail-specs"></dl><p id="detail-description"></p><a id="detail-whatsapp" class="button primary" target="_blank" rel="noopener">Consultar este imóvel ↗</a></div></dialog>
+
+    <section class="services" id="servicos">
+      <div class="section-heading"><span class="eyebrow">O QUE FAZEMOS</span><h2>Serviços imobiliários e fundiários</h2><p>Atendimento para compra, venda e locação, além de duas frentes distintas de regularização. A análise inicial ajuda a identificar o caminho adequado para cada demanda.</p></div>
+      <div class="service-grid">
+        <article><span class="number">01</span><h3>Regularização imobiliária</h3><p>Análise de documentação e acompanhamento de demandas de um imóvel, com encaminhamentos municipais, registrais, fiscais ou técnicos conforme o caso.</p><a href="#contato">Solicitar análise de um imóvel →</a></article>
+        <article class="featured"><span class="number">02</span><h3>REURB</h3><p>Atendimento a demandas de regularização fundiária urbana que envolvam um núcleo urbano informal, com organização de informações, documentos e acompanhamento das etapas aplicáveis.</p><a href="#contato">Conversar sobre REURB →</a></article>
+        <article><span class="number">03</span><h3>Venda de imóveis</h3><p>Captação e divulgação do imóvel, atendimento aos interessados, agendamento de visitas e acompanhamento de propostas.</p><a href="#contato">Quero vender →</a></article>
+        <article><span class="number">04</span><h3>Locação de imóveis</h3><p>Divulgação para locação, atendimento, visitas e acompanhamento da negociação entre proprietários e interessados.</p><a href="#contato">Quero alugar →</a></article>
+      </div>
+    </section>
+
+
+    <section class="services" id="regulariza" aria-labelledby="regulariza-title">
+      <div class="section-heading"><span class="eyebrow">ASC - Legalização &amp; Soluções Imobiliárias</span><h2 id="regulariza-title">Frentes de apoio à regularização</h2><p>Regularização imobiliária individual e REURB são atendimentos diferentes. Prefeitura, Cartório, Receita Federal e Engenharia podem participar conforme a análise e as características do caso; nem toda demanda passa por todas essas frentes.</p></div>
+      <div class="service-grid">
+        <article><span class="regulariza-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 9h20L12 3 2 9ZM3 21h18M5 18V11m5 7v-7m4 7v-7m5 7v-7"/></svg></span><h3>Prefeitura</h3><p>Cadastro municipal, exigências e protocolos de regularização.</p></article>
+        <article><span class="regulariza-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 3h8m-8 3h4"/></svg></span><h3>Cartório</h3><p>Matrícula, certidões, exigências e registro de imóveis.</p></article>
+        <article><span class="regulariza-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Zm3 5h8m-8 4h8m-8 4h4"/></svg></span><h3>Receita Federal</h3><p>Pendências fiscais e acompanhamento de certidões, quando aplicável.</p></article>
+        <article><span class="regulariza-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20V4l16 16H4Zm4-4v-4l4 4H8Zm1-7 2-2m1 5 2-2m1 5 2-2"/></svg></span><h3>Engenharia</h3><p>Projetos, laudos, plantas e acompanhamento das revisões.</p></article>
+      </div>
+    </section>
+
+    <section class="process" id="processo">
+      <div><span class="eyebrow light">ATENDIMENTO SIMPLES</span><h2>Como funciona o atendimento</h2></div>
+      <ol><li><b>1</b><span><strong>Conte sua demanda</strong>Informe se precisa regularizar um imóvel individual, avaliar uma REURB ou tratar de compra e locação.</span></li><li><b>2</b><span><strong>Receba uma triagem</strong>A equipe analisa as informações disponíveis e orienta os próximos passos.</span></li><li><b>3</b><span><strong>Acompanhe o atendimento</strong>Documentos, etapas e prazos dependem da análise e dos órgãos envolvidos.</span></li></ol>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="about-mark"><span class="asc-brand-lockup"><img src="assets/asc-marca.svg" alt="Marca ASC"><span class="asc-brand-caption"><span>LEGALIZAÇÃO &amp;</span><strong>SOLUÇÕES IMOBILIÁRIAS</strong><small>CRECI 38.258</small></span></span></div>
+      <div><span class="eyebrow">SOBRE A ASC</span><h2>Sobre a ASC - Legalização &amp; Soluções Imobiliárias</h2><p>A ASC - Legalização &amp; Soluções Imobiliárias atua para tornar serviços imobiliários e fundiários mais acessíveis, organizados e transparentes.</p><p>Nosso compromisso é orientar cada cliente com responsabilidade, linguagem simples e atenção ao que realmente importa: a segurança do seu patrimônio.</p></div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="contact-intro">
+        <span class="eyebrow light">SEU IMÓVEL OU NÚCLEO URBANO, NOSSO PRÓXIMO PASSO</span>
+        <h2>Vamos entender sua demanda.</h2>
+        <p>Preencha o que souber. Informe se busca regularizar um imóvel individual, avaliar uma demanda de REURB ou tratar de compra e locação. Se não souber, selecione “Ainda não sei”.</p>
+        <address><p>Salvador–BA</p><a href="mailto:acregulariza@gmail.com">acregulariza@gmail.com</a><a href="https://wa.me/5571993010101" target="_blank" rel="noopener">WhatsApp · (71) 99301-0101 ↗</a><a href="https://wa.me/5575998297988" target="_blank" rel="noopener">WhatsApp · (75) 99829-7988 ↗</a></address>
+        <p class="contact-note">A triagem inicial não substitui a análise técnica e documental de cada caso.</p>
+      </div>
+
+<div class="contact-form-preview">
+  <p>O formulario de atendimento esta disponivel
+     no site oficial da ASC.</p>
+  <p><a href="https://asc.bacuridigital.com/">
+     Acessar o site oficial
+  </a></p>
+</div>
+
+    </section>
+  </main>
+
+  <footer><div class="footer-brand"><span class="asc-brand-lockup"><img src="assets/asc-marca.svg" alt="Marca ASC"><span class="asc-brand-caption"><span>LEGALIZAÇÃO &amp;</span><strong>SOLUÇÕES IMOBILIÁRIAS</strong><small>CRECI 38.258</small></span></span></div><p>Salvador–BA<br><a href="mailto:acregulariza@gmail.com">acregulariza@gmail.com</a></p><p>© <span id="year"></span> ASC. Todos os direitos reservados.</p></footer>
+  <a class="whatsapp-float" href="https://wa.me/5571993010101?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20ASC%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener" aria-label="Falar com a ASC pelo WhatsApp: (71) 99301-0101"><img src="assets/whatsapp.png" width="80" height="80" alt="" title="Falar com a ASC pelo WhatsApp"></a>
+
+  <script src="effects-v7.js" defer></script>
+  <script src="catalogo.js?v=6"></script>
+  <script src="script-v7.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.env
+.env.*
+*.sql
+*.log
+*.zip
+*.bak
+*.pem
+*.key
+node_modules/
+vendor/
+.DS_Store
+Thumbs.db
