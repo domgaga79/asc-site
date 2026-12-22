@@ -1,0 +1,103 @@
+name: Páginas e JavaScript
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Validar HTML, scripts locais e sintaxe JavaScript
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import subprocess
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          root = Path.cwd()
+          pages = sorted(root.rglob('*.html'))
+          scripts = set(root.rglob('*.js')) | set(root.rglob('*.mjs'))
+          if not (root / 'index.html').is_file():
+              raise SystemExit('Falta index.html na raiz')
+
+          def check(code, module, location):
+              print(f'JavaScript: {location}', flush=True)
+              mode = 'module' if module else 'commonjs'
+              subprocess.run(['node', '--check', '--input-type=' + mode, '-'],
+                             input=code, text=True, check=True)
+
+          class Page(HTMLParser):
+              def __init__(self, path):
+                  super().__init__()
+                  self.path = path
+                  self.title = ''
+                  self.in_title = False
+                  self.inline = None
+                  self.count = 0
+
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'title':
+                      self.in_title = True
+                  if tag != 'script':
+                      return
+                  a = dict(attrs)
+                  kind = (a.get('type') or '').lower().split(';')[0].strip()
+                  if kind not in ('', 'module', 'text/javascript', 'application/javascript'):
+                      return
+                  self.module = kind == 'module'
+                  if 'src' not in a:
+                      self.inline = ''
+                      return
+                  url = urlsplit(a['src'] or '')
+                  if url.scheme or url.netloc:
+                      return
+                  rel = unquote(url.path)
+                  base = root if rel.startswith('/') else self.path.parent
+                  target = (base / rel.lstrip('/')).resolve()
+                  if not rel or not target.is_relative_to(root) or not target.is_file():
+                      raise SystemExit(f'{self.path.name}: script local ausente ou inválido na linha {self.getpos()[0]}')
+                  scripts.add(target)
+                  if self.module:
+                      modules.add(target)
+
+              def handle_data(self, data):
+                  if self.in_title:
+                      self.title += data
+                  if self.inline is not None:
+                      self.inline += data
+
+              def handle_endtag(self, tag):
+                  if tag == 'title':
+                      self.in_title = False
+                  if tag == 'script' and self.inline is not None:
+                      self.count += 1
+                      check(self.inline, self.module, f'{self.path.name} bloco {self.count}')
+                      self.inline = None
+
+          modules = set(root.rglob('*.mjs'))
+          total = 0
+          for path in pages:
+              page = Page(path)
+              page.feed(path.read_text(encoding='utf-8-sig'))
+              page.close()
+              if not page.title.strip() or page.in_title or page.inline is not None:
+                  raise SystemExit(f'{path}: verifique o título e o fechamento dos scripts')
+              total += page.count
+
+          for path in sorted(scripts):
+              if not path.resolve().is_relative_to(root):
+                  raise SystemExit('Script fora do projeto')
+              check(path.read_text(encoding='utf-8-sig'), path in modules, path.relative_to(root))
+          print(f'{len(pages)} páginas, {len(scripts)} arquivos JS e {total} blocos internos.')
+          PY
